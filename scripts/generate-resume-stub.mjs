@@ -57,6 +57,15 @@ for (let i = 1; i < offsets.length; i += 1) {
 pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`;
 
 const outPath = path.resolve('public', 'Bala-Prasanna-Mohan-Resume.pdf');
+const forceOverwrite = process.argv.includes('--force');
+
+if (fs.existsSync(outPath) && !forceOverwrite) {
+  console.log(
+    `Skipped: ${outPath} already exists. Pass --force only if you intentionally want to overwrite it with a placeholder stub.`
+  );
+  process.exit(0);
+}
+
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, pdf, 'utf8');
 console.log(`Wrote ${outPath} (${Buffer.byteLength(pdf, 'utf8')} bytes)`);

@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
+import { isExternalHttpUrl, sanitizeUrl } from '../../../utils/url';
 import './SocialLinks.css';
 
 const ICON_MAP = {
@@ -8,16 +9,25 @@ const ICON_MAP = {
   mail: Mail,
 };
 
-export function SocialLinks({ links, className = '' }) {
+export function SocialLinks({ links = [], className = '' }) {
+  const safeLinks = links
+    .map((link) => ({
+      ...link,
+      safeHref: sanitizeUrl(link.href, { allowMailto: true }),
+    }))
+    .filter((link) => Boolean(link.safeHref));
+
+  if (!safeLinks.length) return null;
+
   return (
     <ul className={`social-links ${className}`.trim()}>
-      {links.map((link) => {
+      {safeLinks.map((link, index) => {
         const Icon = ICON_MAP[link.icon] || Mail;
-        const isExternal = link.href.startsWith('http');
+        const isExternal = isExternalHttpUrl(link.safeHref);
         return (
-          <li key={link.name}>
+          <li key={link.id || `${link.name}-${index}`}>
             <a
-              href={link.href}
+              href={link.safeHref}
               aria-label={link.name}
               className="social-links__item"
               target={isExternal ? '_blank' : undefined}

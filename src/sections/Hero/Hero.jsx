@@ -128,7 +128,7 @@ export function Hero() {
               {profile.role}
             </span>
             <span className="hero__float-pill hero__float-pill--amber">
-              React &amp; Node.js
+              {profile.heroStackPill}
             </span>
           </div>
         </div>

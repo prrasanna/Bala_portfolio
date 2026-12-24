@@ -5,12 +5,18 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '../../components/ui/Container/Container';
 import { SectionHeading } from '../../components/ui/SectionHeading/SectionHeading';
 import { useSectionReveal } from '../../hooks/useSectionReveal';
-import { skills } from '../../data/skills';
+import { skills as defaultSkills } from '../../data/skills';
 import './Skills.css';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-export function Skills() {
+function clampLevel(value) {
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric)) return 0;
+  return Math.min(1, Math.max(0, numeric));
+}
+
+export function Skills({ items = defaultSkills }) {
   const sectionRef = useRef(null);
   useSectionReveal(sectionRef, { y: 18, stagger: 0.06 });
 
@@ -20,11 +26,13 @@ export function Skills() {
       if (!container) return undefined;
 
       const bars = container.querySelectorAll('[data-skill-bar]');
+      if (!bars.length) return undefined;
+
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
         bars.forEach((bar) => {
-          const level = Number(bar.getAttribute('data-level') || 1);
+          const level = clampLevel(bar.getAttribute('data-level'));
           gsap.set(bar, { scaleX: level });
         });
       });
@@ -46,7 +54,7 @@ export function Skills() {
 
       return () => mm.revert();
     },
-    { scope: sectionRef }
+    { scope: sectionRef, dependencies: [items.length] }
   );
 
   return (
@@ -70,30 +78,39 @@ export function Skills() {
           }
         />
 
-        <ul className="skills__grid">
-          {skills.map((skill) => (
-            <li key={skill.id} className="skills__item" data-reveal>
-              <div
-                className="skills__capsule"
-                style={{ '--skill-accent': skill.accent }}
-              >
-                <span className="skills__icon-ring" aria-hidden="true">
-                  {skill.shortCode}
-                </span>
-                <span className="skills__metric">{skill.label}</span>
-                <span className="skills__bar-track" aria-hidden="true">
-                  <span
-                    className="skills__bar-fill"
-                    data-skill-bar
-                    data-level={skill.level}
-                    style={{ transform: `scaleX(${skill.level})` }}
-                  />
-                </span>
-              </div>
-              <span className="skills__name">{skill.name}</span>
-            </li>
-          ))}
-        </ul>
+        {items.length > 0 ? (
+          <ul className="skills__grid">
+            {items.map((skill) => {
+              const level = clampLevel(skill.level);
+              return (
+                <li key={skill.id} className="skills__item" data-reveal>
+                  <div
+                    className="skills__capsule"
+                    style={{ '--skill-accent': skill.accent }}
+                  >
+                    <span className="skills__icon-ring" aria-hidden="true">
+                      {skill.shortCode}
+                    </span>
+                    <span className="skills__metric">{skill.label}</span>
+                    <span className="skills__bar-track" aria-hidden="true">
+                      <span
+                        className="skills__bar-fill"
+                        data-skill-bar
+                        data-level={level}
+                        style={{ transform: `scaleX(${level})` }}
+                      />
+                    </span>
+                  </div>
+                  <span className="skills__name">{skill.name}</span>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="body-copy text-center" style={{ marginTop: 'var(--space-6)' }}>
+            Skills information will be added soon.
+          </p>
+        )}
       </Container>
     </section>
   );

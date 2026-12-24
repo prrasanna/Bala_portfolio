@@ -32,8 +32,12 @@ export function About() {
               />
             </div>
             <div className="about__tag-cluster" aria-label="Core capabilities">
-              {profile.aboutTags.map((tag) => (
-                <Tag key={tag.label} tone={tag.tone} className="about__pill">
+              {profile.aboutTags.map((tag, index) => (
+                <Tag
+                  key={tag.id || `${tag.label}-${index}`}
+                  tone={tag.tone}
+                  className="about__pill"
+                >
                   {tag.label}
                 </Tag>
               ))}
@@ -56,8 +60,8 @@ export function About() {
             </p>
 
             <dl className="about__stats" data-reveal>
-              {profile.aboutStats.map((stat) => (
-                <div key={stat.label}>
+              {profile.aboutStats.map((stat, index) => (
+                <div key={stat.id || `${stat.label}-${index}`}>
                   <dt className="sr-only">{stat.label}</dt>
                   <dd>
                     <span className="about__stat-value">{stat.value}</span>
@@ -76,7 +80,7 @@ export function About() {
                 Download CV
               </Button>
               <span className="about__signature" aria-hidden="true">
-                Bala Prasanna
+                {profile.signature || profile.firstName}
               </span>
             </div>
           </div>

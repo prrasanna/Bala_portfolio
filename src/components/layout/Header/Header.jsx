@@ -24,6 +24,9 @@ export function Header() {
     setMenuOpen(false);
   };
 
+  const brandStem = profile.brandName.replace(/\.$/, '');
+  const hasTrailingDot = profile.brandName.endsWith('.');
+
   return (
     <header className="site-header">
       <Container>
@@ -31,21 +34,21 @@ export function Header() {
           <a
             href="#hero"
             className="site-header__brand"
-            aria-label="Bala. — Home"
             onClick={() => handleLinkClick('#hero')}
           >
             <span className="site-header__logo-badge" aria-hidden="true">
-              BP
+              {profile.monogram}
             </span>
             <span>
-              Bala<span className="site-header__brand-dot">.</span>
+              {brandStem}
+              {hasTrailingDot && <span className="site-header__brand-dot">.</span>}
             </span>
           </a>
 
           <nav className="site-header__nav" aria-label="Primary navigation">
             {profile.navLinks.map((link) => (
               <a
-                key={link.href}
+                key={link.id || link.href}
                 href={link.href}
                 className={`site-header__link ${
                   activeHash === link.href ? 'site-header__link--active' : ''
@@ -93,7 +96,7 @@ export function Header() {
         >
           <ul className="site-header__drawer-list">
             {profile.navLinks.map((link) => (
-              <li key={link.href}>
+              <li key={link.id || link.href}>
                 <a
                   href={link.href}
                   className={`site-header__drawer-link ${

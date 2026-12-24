@@ -6,15 +6,17 @@ import { Container } from '../../components/ui/Container/Container';
 import { SectionHeading } from '../../components/ui/SectionHeading/SectionHeading';
 import { MarqueeRibbon } from '../../components/ui/MarqueeRibbon/MarqueeRibbon';
 import { useSectionReveal } from '../../hooks/useSectionReveal';
-import { faqs } from '../../data/faq';
+import { faqs as defaultFaqs } from '../../data/faq';
 import { profile } from '../../data/profile';
 import './Faq.css';
 
 gsap.registerPlugin(useGSAP);
 
-export function Faq() {
+export function Faq({ items = defaultFaqs }) {
   const sectionRef = useRef(null);
-  const [openId, setOpenId] = useState(faqs[1]?.id || faqs[0]?.id);
+  const [openId, setOpenId] = useState(
+    () => items[1]?.id || items[0]?.id || null
+  );
   const panelRefs = useRef({});
 
   useSectionReveal(sectionRef, { y: 18, stagger: 0.06 });
@@ -37,7 +39,13 @@ export function Faq() {
           gsap.fromTo(
             panel,
             { opacity: 0, y: -6 },
-            { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform' }
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.28,
+              ease: 'power2.out',
+              clearProps: 'transform',
+            }
           );
         }
       });
@@ -65,54 +73,63 @@ export function Faq() {
             }
           />
 
-          <div className="faq__list">
-            {faqs.map((item) => {
-              const isOpen = openId === item.id;
-              const triggerId = `${item.id}-trigger`;
-              const panelId = `${item.id}-panel`;
+          {items.length > 0 ? (
+            <div className="faq__list">
+              {items.map((item) => {
+                const isOpen = openId === item.id;
+                const triggerId = `${item.id}-trigger`;
+                const panelId = `${item.id}-panel`;
 
-              return (
-                <div
-                  key={item.id}
-                  className={`faq__item ${isOpen ? 'faq__item--open' : ''}`.trim()}
-                  data-reveal
-                >
-                  <h3>
-                    <button
-                      id={triggerId}
-                      type="button"
-                      className="faq__trigger"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => toggleItem(item.id)}
-                    >
-                      <span>{item.question}</span>
-                      <span className="faq__icon" aria-hidden="true">
-                        {isOpen ? (
-                          <Minus size={20} strokeWidth={2.4} />
-                        ) : (
-                          <Plus size={20} strokeWidth={2.4} />
-                        )}
-                      </span>
-                    </button>
-                  </h3>
-
+                return (
                   <div
-                    id={panelId}
-                    ref={(el) => {
-                      panelRefs.current[item.id] = el;
-                    }}
-                    role="region"
-                    aria-labelledby={triggerId}
-                    hidden={!isOpen}
-                    className="faq__panel"
+                    key={item.id}
+                    className={`faq__item ${isOpen ? 'faq__item--open' : ''}`.trim()}
+                    data-reveal
                   >
-                    <p>{item.answer}</p>
+                    <h3>
+                      <button
+                        id={triggerId}
+                        type="button"
+                        className="faq__trigger"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => toggleItem(item.id)}
+                      >
+                        <span>{item.question}</span>
+                        <span className="faq__icon" aria-hidden="true">
+                          {isOpen ? (
+                            <Minus size={20} strokeWidth={2.4} />
+                          ) : (
+                            <Plus size={20} strokeWidth={2.4} />
+                          )}
+                        </span>
+                      </button>
+                    </h3>
+
+                    <div
+                      id={panelId}
+                      ref={(el) => {
+                        panelRefs.current[item.id] = el;
+                      }}
+                      role="region"
+                      aria-labelledby={triggerId}
+                      hidden={!isOpen}
+                      className="faq__panel"
+                    >
+                      <p>{item.answer}</p>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p
+              className="body-copy body-copy--light text-center"
+              style={{ marginTop: 'var(--space-6)' }}
+            >
+              Frequently asked questions will be added soon.
+            </p>
+          )}
         </Container>
       </div>
 

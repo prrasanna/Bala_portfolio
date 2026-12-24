@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import { AppShell } from './AppShell';
 import { Hero } from '../sections/Hero/Hero';
 import { About } from '../sections/About/About';
@@ -10,8 +11,14 @@ import { Faq } from '../sections/Faq/Faq';
 import { Contact } from '../sections/Contact/Contact';
 
 export function App() {
+  const [prefillEmail, setPrefillEmail] = useState(null);
+
+  const handleQuickEmailSubmit = useCallback((email) => {
+    setPrefillEmail({ email, nonce: Date.now() });
+  }, []);
+
   return (
-    <AppShell>
+    <AppShell onQuickEmailSubmit={handleQuickEmailSubmit}>
       <Hero />
       <About />
       <Skills />
@@ -20,7 +27,7 @@ export function App() {
       <Achievements />
       <Certifications />
       <Faq />
-      <Contact />
+      <Contact prefillEmail={prefillEmail} />
     </AppShell>
   );
 }

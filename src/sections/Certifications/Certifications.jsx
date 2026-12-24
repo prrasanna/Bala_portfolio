@@ -4,10 +4,11 @@ import { Container } from '../../components/ui/Container/Container';
 import { SectionHeading } from '../../components/ui/SectionHeading/SectionHeading';
 import { Tag } from '../../components/ui/Tag/Tag';
 import { useSectionReveal } from '../../hooks/useSectionReveal';
-import { certifications } from '../../data/certifications';
+import { sanitizeUrl } from '../../utils/url';
+import { certifications as defaultCertifications } from '../../data/certifications';
 import './Certifications.css';
 
-export function Certifications() {
+export function Certifications({ items = defaultCertifications }) {
   const sectionRef = useRef(null);
   useSectionReveal(sectionRef, { y: 20, stagger: 0.08 });
 
@@ -29,44 +30,50 @@ export function Certifications() {
           }
         />
 
-        <ul className="certifications__grid">
-          {certifications.map((cert) => (
-            <li key={cert.id} className="cert-card" data-reveal>
-              <div className="cert-card__visual" aria-hidden="true">
-                <span className="cert-card__code">{cert.code}</span>
-                <span className="cert-card__seal">
-                  <BadgeCheck size={22} strokeWidth={2.2} />
-                </span>
-              </div>
+        {items.length > 0 ? (
+          <ul className="certifications__grid">
+            {items.map((cert) => {
+              const safeCredentialUrl = sanitizeUrl(cert.credentialUrl);
 
-              <div className="cert-card__tags">
-                <Tag tone="amber">{cert.issuer}</Tag>
-                <Tag tone="muted">{cert.date}</Tag>
-              </div>
+              return (
+                <li key={cert.id} className="cert-card" data-reveal>
+                  <div className="cert-card__visual" aria-hidden="true">
+                    <span className="cert-card__code">{cert.code}</span>
+                    <span className="cert-card__seal">
+                      <BadgeCheck size={22} strokeWidth={2.2} />
+                    </span>
+                  </div>
 
-              <div className="cert-card__body">
-                <h3 className="cert-card__title">{cert.title}</h3>
-                <p className="cert-card__summary">{cert.summary}</p>
+                  <div className="cert-card__tags">
+                    <Tag tone="amber">{cert.issuer}</Tag>
+                    <Tag tone="muted">{cert.date}</Tag>
+                  </div>
 
-                {cert.credentialUrl ? (
-                  <a
-                    href={cert.credentialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cert-card__link"
-                  >
-                    <span>Verify Credential</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                ) : (
-                  <span className="cert-card__status">
-                    Add verification URL in src/data/certifications.js
-                  </span>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
+                  <div className="cert-card__body">
+                    <h3 className="cert-card__title">{cert.title}</h3>
+                    <p className="cert-card__summary">{cert.summary}</p>
+
+                    {safeCredentialUrl && (
+                      <a
+                        href={safeCredentialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cert-card__link"
+                      >
+                        <span>Verify Credential</span>
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="body-copy" style={{ marginTop: 'var(--space-6)' }}>
+            Certifications will be added soon.
+          </p>
+        )}
       </Container>
     </section>
   );

@@ -1,7 +1,7 @@
 import { Header } from '../components/layout/Header/Header';
 import { Footer } from '../components/layout/Footer/Footer';
 
-export function AppShell({ children }) {
+export function AppShell({ children, onQuickEmailSubmit }) {
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -11,7 +11,7 @@ export function AppShell({ children }) {
       <main id="main-content" tabIndex={-1}>
         {children}
       </main>
-      <Footer />
+      <Footer onQuickEmailSubmit={onQuickEmailSubmit} />
     </>
   );
 }

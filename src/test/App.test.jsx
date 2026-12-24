@@ -28,6 +28,7 @@ describe('Portfolio App', () => {
     expect(text).not.toContain('pricing model');
     expect(text).not.toContain('client testimonials');
     expect(text).not.toContain('news & blogs');
+    expect(text).not.toContain('src/data/certifications.js');
   });
 
   it('supports accessible FAQ accordion toggle via click and keyboard', async () => {
@@ -53,14 +54,27 @@ describe('Portfolio App', () => {
     expect(firstPanel).toHaveAttribute('hidden');
   });
 
-  it('validates and submits the contact form with accessible error and status announcements', async () => {
+  it('validates whitespace-only input, enforces maxLength, and never fakes success when endpoint is unset', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     const contactForm = screen.getByRole('form', { name: /contact form/i });
+    const nameInput = within(contactForm).getByLabelText(/your name/i);
+    const emailInput = within(contactForm).getByLabelText(/^email/i);
+    const subjectInput = within(contactForm).getByLabelText(/subject or project type/i);
+    const messageInput = within(contactForm).getByLabelText(/your message/i);
     const submitButton = within(contactForm).getByRole('button', {
       name: /^submit$/i,
     });
+
+    expect(nameInput).toHaveAttribute('maxLength', '100');
+    expect(emailInput).toHaveAttribute('maxLength', '254');
+    expect(messageInput).toHaveAttribute('maxLength', '3000');
+
+    // Whitespace-only input must fail validation
+    await user.type(nameInput, '   ');
+    await user.type(emailInput, '   ');
+    await user.type(messageInput, '                 ');
     await user.click(submitButton);
 
     expect(
@@ -76,25 +90,40 @@ describe('Portfolio App', () => {
       within(contactForm).getByText(/please enter your message/i)
     ).toBeInTheDocument();
 
-    await user.type(within(contactForm).getByLabelText(/your name/i), 'Priya Nair');
+    await user.clear(nameInput);
+    await user.clear(emailInput);
+    await user.clear(messageInput);
+
+    await user.type(nameInput, 'Priya Nair');
+    await user.type(emailInput, 'priya@example.com');
+    await user.selectOptions(subjectInput, 'Full-Time Role');
     await user.type(
-      within(contactForm).getByLabelText(/^email/i),
-      'priya@example.com'
-    );
-    await user.selectOptions(
-      within(contactForm).getByLabelText(/subject or project type/i),
-      'Full-Time Role'
-    );
-    await user.type(
-      within(contactForm).getByLabelText(/your message/i),
+      messageInput,
       'We would love to discuss a Full Stack Web Developer opportunity with you.'
     );
 
     await user.click(submitButton);
 
     expect(
-      await within(contactForm).findByText(/message validated successfully/i)
+      await within(contactForm).findByText(/not connected to a live mail service yet/i)
     ).toBeInTheDocument();
+  });
+
+  it('passes quick-email from Footer to Contact via React state', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const footer = screen.getByRole('contentinfo');
+    const quickInput = within(footer).getByPlaceholderText(/email address/i);
+    await user.type(quickInput, 'hiring@company.com');
+    await user.click(
+      within(footer).getByRole('button', { name: /jump to contact form/i })
+    );
+
+    const contactForm = screen.getByRole('form', { name: /contact form/i });
+    expect(within(contactForm).getByLabelText(/^email/i)).toHaveValue(
+      'hiring@company.com'
+    );
   });
 
   it('provides a valid same-origin resume download link and safe external social links', () => {

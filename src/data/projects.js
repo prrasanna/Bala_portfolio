@@ -14,7 +14,7 @@ export const projects = [
     imageAlt:
       'Mockup preview of a forest-green and amber full-stack e-commerce storefront and mobile checkout interface',
     repoUrl: 'https://github.com/balaprasannamohan',
-    liveUrl: '#contact',
+    liveUrl: '',
   },
   {
     id: 'analytics-dashboard',
@@ -26,7 +26,7 @@ export const projects = [
     imageAlt:
       'Mockup preview of a SaaS analytics dashboard showing charts, KPI cards, and sidebar navigation',
     repoUrl: 'https://github.com/balaprasannamohan',
-    liveUrl: '#contact',
+    liveUrl: '',
   },
   {
     id: 'sprint-tracker',
@@ -38,7 +38,7 @@ export const projects = [
     imageAlt:
       'Mockup preview of a three-column collaborative Kanban sprint task board web application',
     repoUrl: 'https://github.com/balaprasannamohan',
-    liveUrl: '#contact',
+    liveUrl: '',
   },
   {
     id: 'webhook-portal',
@@ -50,6 +50,6 @@ export const projects = [
     imageAlt:
       'Mockup preview of a developer API reference portal with dark code pane and delivery status chart',
     repoUrl: 'https://github.com/balaprasannamohan',
-    liveUrl: '#contact',
+    liveUrl: '',
   },
 ];

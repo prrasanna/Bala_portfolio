@@ -1,15 +1,18 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { Container } from '../../components/ui/Container/Container';
 import { Button } from '../../components/ui/Button/Button';
 import { useSectionReveal } from '../../hooks/useSectionReveal';
 import { useContactSubmission } from '../../hooks/useContactSubmission';
+import { CONTACT_LIMITS } from '../../services/contactService';
+import { sanitizeUrl } from '../../utils/url';
 import { profile } from '../../data/profile';
 import './Contact.css';
 
-export function Contact() {
+export function Contact({ prefillEmail = null }) {
   const sectionRef = useRef(null);
+  const emailInputRef = useRef(null);
   useSectionReveal(sectionRef, { y: 18, stagger: 0.07 });
 
   const { status, feedback, isSubmitting, submit } = useContactSubmission();
@@ -18,6 +21,7 @@ export function Contact() {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm({
     mode: 'onBlur',
@@ -30,12 +34,44 @@ export function Contact() {
     },
   });
 
+  useEffect(() => {
+    if (!prefillEmail?.email) return;
+    setValue('email', prefillEmail.email, {
+      shouldDirty: true,
+      shouldTouch: true,
+      shouldValidate: true,
+    });
+    const timerId = window.setTimeout(() => {
+      emailInputRef.current?.focus();
+    }, 350);
+    return () => window.clearTimeout(timerId);
+  }, [prefillEmail, setValue]);
+
+  const emailField = register('email', {
+    required: 'Please enter your email address.',
+    maxLength: {
+      value: CONTACT_LIMITS.emailMax,
+      message: `Email must be ${CONTACT_LIMITS.emailMax} characters or fewer.`,
+    },
+    validate: (value) => {
+      const trimmed = value.trim();
+      if (!trimmed) return 'Please enter your email address.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+        return 'Please enter a valid email address.';
+      }
+      return true;
+    },
+  });
+
   const onSubmit = async (values) => {
+    if (isSubmitting) return;
     const succeeded = await submit(values);
     if (succeeded) {
       reset();
     }
   };
+
+  const safeWebsiteUrl = sanitizeUrl(profile.contact.website);
 
   return (
     <section
@@ -78,19 +114,21 @@ export function Contact() {
                   {profile.contact.email}
                 </a>
               </li>
-              <li className="contact__detail-row">
-                <span className="contact__icon-badge" aria-hidden="true">
-                  <Globe size={18} strokeWidth={2.2} />
-                </span>
-                <a
-                  href={profile.contact.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact__detail-link"
-                >
-                  {profile.contact.website.replace(/^https?:\/\//, '')}
-                </a>
-              </li>
+              {safeWebsiteUrl && (
+                <li className="contact__detail-row">
+                  <span className="contact__icon-badge" aria-hidden="true">
+                    <Globe size={18} strokeWidth={2.2} />
+                  </span>
+                  <a
+                    href={safeWebsiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact__detail-link"
+                  >
+                    {safeWebsiteUrl.replace(/^https?:\/\//, '')}
+                  </a>
+                </li>
+              )}
               <li className="contact__detail-row">
                 <span className="contact__icon-badge" aria-hidden="true">
                   <MapPin size={18} strokeWidth={2.2} />
@@ -128,6 +166,7 @@ export function Contact() {
                   id="contact-name"
                   type="text"
                   autoComplete="name"
+                  maxLength={CONTACT_LIMITS.nameMax}
                   placeholder="Ex. Arjun Kumar"
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'contact-name-error' : undefined}
@@ -137,9 +176,17 @@ export function Contact() {
                   required
                   {...register('name', {
                     required: 'Please enter your name.',
-                    minLength: {
-                      value: 2,
-                      message: 'Name must be at least 2 characters.',
+                    maxLength: {
+                      value: CONTACT_LIMITS.nameMax,
+                      message: `Name must be ${CONTACT_LIMITS.nameMax} characters or fewer.`,
+                    },
+                    validate: (value) => {
+                      const trimmed = value.trim();
+                      if (!trimmed) return 'Please enter your name.';
+                      if (trimmed.length < 2) {
+                        return 'Name must be at least 2 characters.';
+                      }
+                      return true;
                     },
                   })}
                 />
@@ -162,6 +209,7 @@ export function Contact() {
                   id="contact-email"
                   type="email"
                   autoComplete="email"
+                  maxLength={CONTACT_LIMITS.emailMax}
                   placeholder="you@example.com"
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'contact-email-error' : undefined}
@@ -169,13 +217,11 @@ export function Contact() {
                     errors.email ? 'contact__input--invalid' : ''
                   }`.trim()}
                   required
-                  {...register('email', {
-                    required: 'Please enter your email address.',
-                    pattern: {
-                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                      message: 'Please enter a valid email address.',
-                    },
-                  })}
+                  {...emailField}
+                  ref={(el) => {
+                    emailField.ref(el);
+                    emailInputRef.current = el;
+                  }}
                 />
                 {errors.email && (
                   <span
@@ -206,6 +252,10 @@ export function Contact() {
                 required
                 {...register('subject', {
                   required: 'Please choose a subject or project type.',
+                  validate: (value) =>
+                    value.trim()
+                      ? true
+                      : 'Please choose a subject or project type.',
                 })}
               >
                 <option value="">Select an option</option>
@@ -239,6 +289,7 @@ export function Contact() {
               </label>
               <textarea
                 id="contact-message"
+                maxLength={CONTACT_LIMITS.messageMax}
                 placeholder="Tell me about the role, project scope, or timeline..."
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={
@@ -250,9 +301,17 @@ export function Contact() {
                 required
                 {...register('message', {
                   required: 'Please enter your message.',
-                  minLength: {
-                    value: 15,
-                    message: 'Message must be at least 15 characters.',
+                  maxLength: {
+                    value: CONTACT_LIMITS.messageMax,
+                    message: `Message must be ${CONTACT_LIMITS.messageMax} characters or fewer.`,
+                  },
+                  validate: (value) => {
+                    const trimmed = value.trim();
+                    if (!trimmed) return 'Please enter your message.';
+                    if (trimmed.length < CONTACT_LIMITS.messageMin) {
+                      return `Message must be at least ${CONTACT_LIMITS.messageMin} characters.`;
+                    }
+                    return true;
                   },
                 })}
               />

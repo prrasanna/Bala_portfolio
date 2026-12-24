@@ -232,7 +232,9 @@ test('interactive FAQ, Contact form validation/submit, and reduced motion checks
     .getByLabel(/your message/i)
     .fill('We would love to discuss a Full Stack Web Developer role.');
   await form.getByRole('button', { name: /^submit$/i }).click();
-  await expect(form.getByText(/message validated successfully/i)).toBeVisible();
+  await expect(
+    form.getByText(/not connected to a live mail service yet/i)
+  ).toBeVisible();
 
   await ctx.close();
 });

@@ -21,7 +21,15 @@ function Starburst() {
   );
 }
 
-export function MarqueeRibbon({ items, layered = false }) {
+export function MarqueeRibbon({ items = [], layered = false }) {
+  if (!items.length) return null;
+
+  const normalized = items.map((item, index) =>
+    typeof item === 'string'
+      ? { id: `mq-${index}`, label: item }
+      : { id: item.id || `mq-${index}`, label: item.label }
+  );
+
   return (
     <div
       className={`marquee-wrapper ${layered ? 'marquee-wrapper--layered' : ''}`.trim()}
@@ -29,18 +37,18 @@ export function MarqueeRibbon({ items, layered = false }) {
     >
       <div className="marquee-band">
         <div className="marquee-track">
-          {items.map((item) => (
-            <span key={`a-${item}`} className="marquee-item">
-              <span>{item}</span>
+          {normalized.map((item) => (
+            <span key={`a-${item.id}`} className="marquee-item">
+              <span>{item.label}</span>
               <Starburst />
             </span>
           ))}
-          {items.map((item) => (
+          {normalized.map((item) => (
             <span
-              key={`b-${item}`}
+              key={`b-${item.id}`}
               className="marquee-item marquee-item--clone"
             >
-              <span>{item}</span>
+              <span>{item.label}</span>
               <Starburst />
             </span>
           ))}
