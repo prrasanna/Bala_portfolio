@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" width="800" height="580">
+  <rect width="800" height="580" fill="#eef1ee" />
+  <!-- Main Dashboard Frame -->
+  <g transform="translate(56 48)">
+    <rect width="688" height="484" rx="18" fill="#ffffff" stroke="#dfe3df" stroke-width="2" />
+    <!-- Sidebar -->
+    <rect width="144" height="484" rx="18" fill="#2d4a36" />
+    <rect x="120" width="24" height="484" fill="#2d4a36" />
+    <circle cx="38" cy="38" r="14" fill="#f5a60a" />
+    <rect x="62" y="32" width="58" height="12" rx="6" fill="#ffffff" />
+
+    <rect x="18" y="82" width="108" height="32" rx="10" fill="#f5a60a" />
+    <rect x="34" y="94" width="60" height="8" rx="4" fill="#1e2420" />
+    <rect x="34" y="138" width="66" height="8" rx="4" fill="#b7c7bc" />
+    <rect x="34" y="176" width="54" height="8" rx="4" fill="#b7c7bc" />
+    <rect x="34" y="214" width="72" height="8" rx="4" fill="#b7c7bc" />
+    <rect x="34" y="252" width="62" height="8" rx="4" fill="#b7c7bc" />
+
+    <!-- Top header inside main -->
+    <rect x="174" y="30" width="160" height="16" rx="6" fill="#1e2420" />
+    <rect x="174" y="54" width="220" height="8" rx="4" fill="#9aa19c" />
+    <rect x="562" y="28" width="96" height="32" rx="16" fill="#f5a60a" />
+    <rect x="582" y="40" width="56" height="8" rx="4" fill="#1e2420" />
+
+    <!-- KPI Cards row -->
+    <g transform="translate(174 86)">
+      <rect width="152" height="84" rx="12" fill="#f6f6f5" stroke="#e6e9e6" />
+      <rect x="16" y="16" width="58" height="8" rx="4" fill="#6f7772" />
+      <rect x="16" y="36" width="84" height="20" rx="6" fill="#2d4a36" />
+      <rect x="16" y="64" width="44" height="8" rx="4" fill="#f5a60a" />
+    </g>
+    <g transform="translate(342 86)">
+      <rect width="152" height="84" rx="12" fill="#2d4a36" />
+      <rect x="16" y="16" width="62" height="8" rx="4" fill="#d1ddd4" />
+      <rect x="16" y="36" width="92" height="20" rx="6" fill="#ffffff" />
+      <rect x="16" y="64" width="54" height="8" rx="4" fill="#f5a60a" />
+    </g>
+    <g transform="translate(510 86)">
+      <rect width="148" height="84" rx="12" fill="#f6f6f5" stroke="#e6e9e6" />
+      <rect x="16" y="16" width="54" height="8" rx="4" fill="#6f7772" />
+      <rect x="16" y="36" width="76" height="20" rx="6" fill="#1e2420" />
+      <rect x="16" y="64" width="48" height="8" rx="4" fill="#f5a60a" />
+    </g>
+
+    <!-- Chart panel -->
+    <g transform="translate(174 188)">
+      <rect width="320" height="196" rx="14" fill="#ffffff" stroke="#e4e7e4" />
+      <rect x="20" y="18" width="110" height="10" rx="5" fill="#1e2420" />
+      <!-- Grid lines -->
+      <line x1="20" y1="62" x2="300" y2="62" stroke="#efefef" stroke-width="1.5" />
+      <line x1="20" y1="100" x2="300" y2="100" stroke="#efefef" stroke-width="1.5" />
+      <line x1="20" y1="138" x2="300" y2="138" stroke="#efefef" stroke-width="1.5" />
+      <!-- Bars -->
+      <rect x="34" y="108" width="20" height="62" rx="6" fill="#2d4a36" opacity="0.28" />
+      <rect x="70" y="84" width="20" height="86" rx="6" fill="#2d4a36" />
+      <rect x="106" y="96" width="20" height="74" rx="6" fill="#2d4a36" opacity="0.35" />
+      <rect x="142" y="54" width="20" height="116" rx="6" fill="#f5a60a" />
+      <rect x="178" y="72" width="20" height="98" rx="6" fill="#2d4a36" />
+      <rect x="214" y="88" width="20" height="82" rx="6" fill="#2d4a36" opacity="0.4" />
+      <rect x="250" y="46" width="20" height="124" rx="6" fill="#f5a60a" />
+    </g>
+
+    <!-- Donut panel -->
+    <g transform="translate(510 188)">
+      <rect width="148" height="196" rx="14" fill="#f6f6f5" stroke="#e4e7e4" />
+      <rect x="20" y="18" width="76" height="10" rx="5" fill="#1e2420" />
+      <circle cx="74" cy="96" r="42" fill="none" stroke="#e2e5e2" stroke-width="14" />
+      <circle cx="74" cy="96" r="42" fill="none" stroke="#2d4a36" stroke-width="14" stroke-dasharray="168 264" stroke-linecap="round" transform="rotate(-90 74 96)" />
+      <circle cx="74" cy="96" r="42" fill="none" stroke="#f5a60a" stroke-width="14" stroke-dasharray="68 264" stroke-dashoffset="-172" stroke-linecap="round" transform="rotate(-90 74 96)" />
+      <rect x="30" y="158" width="88" height="8" rx="4" fill="#6f7772" />
+    </g>
+
+    <!-- Table rows -->
+    <g transform="translate(174 402)">
+      <rect width="484" height="58" rx="12" fill="#f6f6f5" />
+      <circle cx="28" cy="29" r="11" fill="#2d4a36" />
+      <rect x="52" y="20" width="128" height="8" rx="4" fill="#1e2420" />
+      <rect x="52" y="34" width="84" height="6" rx="3" fill="#6f7772" />
+      <rect x="280" y="22" width="70" height="14" rx="7" fill="#f5a60a" />
+      <rect x="404" y="24" width="56" height="10" rx="5" fill="#2d4a36" />
+    </g>
+  </g>
+</svg>

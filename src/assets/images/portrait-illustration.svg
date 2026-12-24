@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" width="420" height="460" role="img" aria-label="Editorial developer illustration placeholder">
+  <!-- Clean editorial developer bust — swap with real portrait photo anytime -->
+  <g>
+    <!-- Shoulders / crisp white shirt extending fully to bottom edge -->
+    <path d="M46 460 C54 358, 118 308, 210 308 C302 308, 366 358, 374 460 Z" fill="#ffffff" stroke="#2d4a36" stroke-width="3" />
+    <!-- Collar & inner placket -->
+    <path d="M166 310 L210 360 L254 310" fill="none" stroke="#2d4a36" stroke-width="3" stroke-linejoin="round" />
+    <path d="M178 310 L210 344 L242 310 L210 396 Z" fill="#eef2ef" />
+    <path d="M210 360 L210 460" stroke="#dfe5e0" stroke-width="2.5" />
+    <circle cx="210" cy="392" r="3.2" fill="#2d4a36" />
+    <circle cx="210" cy="424" r="3.2" fill="#2d4a36" />
+
+    <!-- Subtle code badge on shirt chest -->
+    <rect x="248" y="376" width="40" height="26" rx="6" fill="#2d4a36" />
+    <text x="268" y="394" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#f5a60a">&lt;/&gt;</text>
+
+    <!-- Neck -->
+    <rect x="184" y="248" width="52" height="72" rx="20" fill="#d9a684" />
+    <path d="M184 276 Q210 296 236 276 L236 256 L184 256 Z" fill="#c6916e" opacity="0.45" />
+
+    <!-- Head -->
+    <ellipse cx="210" cy="188" rx="65" ry="79" fill="#e1b190" />
+    <!-- Ears -->
+    <ellipse cx="144" cy="192" rx="11" ry="18" fill="#d9a684" />
+    <ellipse cx="276" cy="192" rx="11" ry="18" fill="#d9a684" />
+
+    <!-- Hair -->
+    <path d="M143 184 C141 118, 174 92, 212 92 C255 92, 279 120, 277 184 C268 149, 250 135, 216 135 C180 135, 158 146, 143 184 Z" fill="#1e2420" />
+    <path d="M150 148 C169 114, 212 106, 252 124" fill="none" stroke="#36423a" stroke-width="5" stroke-linecap="round" opacity="0.6" />
+
+    <!-- Minimal clean glasses -->
+    <rect x="165" y="174" width="37" height="25" rx="8" fill="none" stroke="#1e2420" stroke-width="3.5" />
+    <rect x="218" y="174" width="37" height="25" rx="8" fill="none" stroke="#1e2420" stroke-width="3.5" />
+    <line x1="202" y1="186" x2="218" y2="186" stroke="#1e2420" stroke-width="3.5" />
+    <line x1="147" y1="184" x2="165" y2="184" stroke="#1e2420" stroke-width="3" />
+    <line x1="255" y1="184" x2="273" y2="184" stroke="#1e2420" stroke-width="3" />
+
+    <!-- Eyes & gentle smile -->
+    <circle cx="183.5" cy="186.5" r="3.5" fill="#1e2420" />
+    <circle cx="236.5" cy="186.5" r="3.5" fill="#1e2420" />
+    <path d="M192 225 Q210 239 228 225" fill="none" stroke="#2d4a36" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+</svg>

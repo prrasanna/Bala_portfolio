@@ -1,0 +1,104 @@
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.75rem);
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.skills__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Signature stadium pill card from screenshot 1 */
+.skills__capsule {
+  width: 100%;
+  max-width: 146px;
+  min-height: 196px;
+  padding: 18px 14px 28px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-100);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  transition: transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skills__capsule:hover {
+    transform: translateY(-4px);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.skills__icon-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-xs);
+  font-size: 1.35rem;
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -0.04em;
+  color: var(--skill-accent, var(--color-forest-800));
+}
+
+.skills__metric {
+  font-size: 1.25rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-ink-900);
+  line-height: 1.1;
+}
+
+.skills__bar-track {
+  display: block;
+  width: 60%;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border-light);
+  overflow: hidden;
+}
+
+.skills__bar-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-amber-500);
+  transform-origin: left center;
+}
+
+.skills__name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-700);
+  text-align: center;
+}
+
+@media (max-width: 980px) {
+  .skills__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills__icon-ring {
+    width: 62px;
+    height: 62px;
+    font-size: 1.15rem;
+  }
+}

@@ -1,0 +1,20 @@
+.card {
+  border-radius: var(--radius-lg);
+  transition: transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.card--white {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-xs);
+}
+
+.card--gray {
+  background-color: var(--color-surface-100);
+}
+
+.card--forest {
+  background-color: var(--color-forest-glass);
+  border: 1px solid var(--color-forest-border);
+}

@@ -1,0 +1,116 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 4.75rem);
+}
+
+.about__visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about__circle {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-amber-500);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: var(--space-4);
+}
+
+.about__portrait {
+  width: 84%;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: -10px;
+}
+
+.about__tag-cluster {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 340px;
+  margin-top: -44px;
+}
+
+.about__pill {
+  box-shadow: var(--shadow-sm);
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.about__text {
+  max-width: 54ch;
+}
+
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 520px;
+  padding-block: var(--space-2);
+}
+
+.about__stat-value {
+  display: block;
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  font-weight: var(--weight-bold);
+  color: var(--color-amber-500);
+  line-height: 1.15;
+}
+
+.about__stat-label {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--text-xs);
+  color: var(--color-ink-on-dark-muted);
+}
+
+.about__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-top: var(--space-2);
+}
+
+.about__signature {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-amber-400);
+  line-height: 1;
+  user-select: none;
+}
+
+@media (max-width: 880px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about__stats {
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 440px) {
+  .about__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

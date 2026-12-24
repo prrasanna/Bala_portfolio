@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" width="800" height="580">
+  <rect width="800" height="580" fill="#f5f5f4" />
+  <g transform="translate(48 56)">
+    <rect width="704" height="468" rx="18" fill="#ffffff" stroke="#e2e5e2" stroke-width="2" />
+    <!-- Header bar -->
+    <rect width="704" height="56" rx="18" fill="#2d4a36" />
+    <rect y="36" width="704" height="20" fill="#2d4a36" />
+    <circle cx="32" cy="28" r="10" fill="#f5a60a" />
+    <rect x="52" y="22" width="132" height="12" rx="6" fill="#ffffff" />
+    <rect x="526" y="16" width="150" height="24" rx="12" fill="#3a5c44" />
+    <circle cx="546" cy="28" r="7" fill="#f5a60a" />
+    <rect x="562" y="24" width="94" height="8" rx="4" fill="#d1ddd4" />
+
+    <!-- Column 1: Backlog -->
+    <g transform="translate(24 78)">
+      <rect width="206" height="364" rx="14" fill="#f6f6f5" />
+      <rect x="16" y="18" width="82" height="10" rx="5" fill="#1e2420" />
+      <rect x="160" y="14" width="30" height="18" rx="9" fill="#e2e5e2" />
+
+      <g transform="translate(14 48)">
+        <rect width="178" height="90" rx="12" fill="#ffffff" stroke="#e6e9e6" />
+        <rect x="14" y="14" width="54" height="14" rx="7" fill="#f5a60a" />
+        <rect x="14" y="38" width="134" height="9" rx="4" fill="#1e2420" />
+        <rect x="14" y="54" width="98" height="8" rx="4" fill="#9aa19c" />
+        <circle cx="152" cy="68" r="10" fill="#2d4a36" />
+      </g>
+      <g transform="translate(14 150)">
+        <rect width="178" height="90" rx="12" fill="#ffffff" stroke="#e6e9e6" />
+        <rect x="14" y="14" width="68" height="14" rx="7" fill="#2d4a36" />
+        <rect x="14" y="38" width="142" height="9" rx="4" fill="#1e2420" />
+        <rect x="14" y="54" width="110" height="8" rx="4" fill="#9aa19c" />
+        <circle cx="152" cy="68" r="10" fill="#f5a60a" />
+      </g>
+      <g transform="translate(14 252)">
+        <rect width="178" height="90" rx="12" fill="#ffffff" stroke="#e6e9e6" />
+        <rect x="14" y="14" width="48" height="14" rx="7" fill="#e2e5e2" />
+        <rect x="14" y="38" width="126" height="9" rx="4" fill="#1e2420" />
+        <rect x="14" y="54" width="90" height="8" rx="4" fill="#9aa19c" />
+      </g>
+    </g>
+
+    <!-- Column 2: In Progress -->
+    <g transform="translate(249 78)">
+      <rect width="206" height="364" rx="14" fill="#f6f6f5" />
+      <rect x="16" y="18" width="96" height="10" rx="5" fill="#1e2420" />
+      <rect x="160" y="14" width="30" height="18" rx="9" fill="#f5a60a" />
+
+      <g transform="translate(14 48)">
+        <rect width="178" height="122" rx="12" fill="#2d4a36" />
+        <rect x="14" y="16" width="62" height="14" rx="7" fill="#f5a60a" />
+        <rect x="14" y="42" width="142" height="10" rx="4" fill="#ffffff" />
+        <rect x="14" y="60" width="116" height="8" rx="4" fill="#d1ddd4" />
+        <rect x="14" y="88" width="150" height="8" rx="4" fill="#466951" />
+        <rect x="14" y="88" width="102" height="8" rx="4" fill="#f5a60a" />
+      </g>
+      <g transform="translate(14 182)">
+        <rect width="178" height="96" rx="12" fill="#ffffff" stroke="#e6e9e6" />
+        <rect x="14" y="14" width="56" height="14" rx="7" fill="#f5a60a" />
+        <rect x="14" y="38" width="132" height="9" rx="4" fill="#1e2420" />
+        <rect x="14" y="54" width="88" height="8" rx="4" fill="#9aa19c" />
+        <rect x="14" y="72" width="120" height="6" rx="3" fill="#efefef" />
+        <rect x="14" y="72" width="76" height="6" rx="3" fill="#2d4a36" />
+      </g>
+    </g>
+
+    <!-- Column 3: Shipped -->
+    <g transform="translate(474 78)">
+      <rect width="206" height="364" rx="14" fill="#f6f6f5" />
+      <rect x="16" y="18" width="72" height="10" rx="5" fill="#1e2420" />
+      <rect x="160" y="14" width="30" height="18" rx="9" fill="#2d4a36" />
+
+      <g transform="translate(14 48)">
+        <rect width="178" height="90" rx="12" fill="#ffffff" stroke="#e6e9e6" />
+        <rect x="14" y="14" width="54" height="14" rx="7" fill="#2d4a36" />
+        <rect x="14" y="38" width="138" height="9" rx="4" fill="#1e2420" />
+        <rect x="14" y="54" width="102" height="8" rx="4" fill="#9aa19c" />
+        <circle cx="152" cy="68" r="10" fill="#2d4a36" />
+      </g>
+      <g transform="translate(14 150)">
+        <rect width="178" height="90" rx="12" fill="#ffffff" stroke="#e6e9e6" />
+        <rect x="14" y="14" width="60" height="14" rx="7" fill="#f5a60a" />
+        <rect x="14" y="38" width="124" height="9" rx="4" fill="#1e2420" />
+        <rect x="14" y="54" width="88" height="8" rx="4" fill="#9aa19c" />
+        <circle cx="152" cy="68" r="10" fill="#2d4a36" />
+      </g>
+      <g transform="translate(14 252)">
+        <rect width="178" height="82" rx="12" fill="#fef5e3" stroke="#f5d593" />
+        <rect x="14" y="18" width="96" height="10" rx="5" fill="#1e2420" />
+        <rect x="14" y="38" width="132" height="8" rx="4" fill="#6d5620" />
+        <rect x="14" y="54" width="86" height="8" rx="4" fill="#6d5620" opacity="0.65" />
+      </g>
+    </g>
+  </g>
+</svg>
