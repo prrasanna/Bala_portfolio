@@ -6,7 +6,7 @@ import { Container } from '../../components/ui/Container/Container';
 import { Button } from '../../components/ui/Button/Button';
 import { MarqueeRibbon } from '../../components/ui/MarqueeRibbon/MarqueeRibbon';
 import { useTypingRole } from '../../hooks/useTypingRole';
-import portraitIllustration from '../../assets/images/portrait-illustration.svg';
+import heroPortrait from '../../assets/images/bala-portrait-hero.png';
 import { profile } from '../../data/profile';
 import './Hero.css';
 
@@ -85,63 +85,66 @@ export function Hero() {
           </div>
 
           <div className="hero__visual" data-hero-item>
-            <div className="hero__blob">
-              <span className="hero__blob-ring" aria-hidden="true" />
-              <img
-                src={portraitIllustration}
-                alt={`Editorial developer illustration representing ${profile.fullName}`}
-                className="hero__portrait"
-                width="420"
-                height="460"
-                loading="eager"
-                fetchPriority="high"
-              />
-            </div>
+            <div className="hero__stage">
+              <div className="hero__glow" aria-hidden="true" />
+              <div className="hero__blob" aria-hidden="true" />
+              <div className="hero__portrait-popout">
+                <img
+                  src={heroPortrait}
+                  alt={`Professional portrait of ${profile.fullName}`}
+                  className="hero__portrait"
+                  width="745"
+                  height="920"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              </div>
 
-            <a
-              href="#contact"
-              className="hero__badge-sticker"
-            >
-              <span className="sr-only">Hire me — jump to contact section</span>
-              <svg
-                className="hero__badge-svg"
-                viewBox="0 0 100 100"
-                aria-hidden="true"
-                focusable="false"
-                role="presentation"
+              <a
+                href="#contact"
+                className="hero__badge-sticker"
               >
-                <defs>
-                  <path
-                    id="hire-circle-path"
-                    d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                  />
-                </defs>
-                <text
-                  fill="#ffffff"
-                  fontSize="9.4"
-                  fontWeight="700"
-                  letterSpacing="1.6"
+                <span className="sr-only">Hire me — jump to contact section</span>
+                <svg
+                  className="hero__badge-svg"
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                  focusable="false"
+                  role="presentation"
                 >
-                  <textPath
-                    href="#hire-circle-path"
-                    textLength="222"
-                    lengthAdjust="spacing"
+                  <defs>
+                    <path
+                      id="hire-circle-path"
+                      d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                    />
+                  </defs>
+                  <text
+                    fill="#ffffff"
+                    fontSize="9.4"
+                    fontWeight="700"
+                    letterSpacing="1.6"
                   >
-                    HIRE ME • HIRE ME • HIRE ME •
-                  </textPath>
-                </text>
-              </svg>
-              <span className="hero__badge-center" aria-hidden="true">
-                <ArrowUpRight size={18} strokeWidth={2.5} />
-              </span>
-            </a>
+                    <textPath
+                      href="#hire-circle-path"
+                      textLength="222"
+                      lengthAdjust="spacing"
+                    >
+                      HIRE ME • HIRE ME • HIRE ME •
+                    </textPath>
+                  </text>
+                </svg>
+                <span className="hero__badge-center" aria-hidden="true">
+                  <ArrowUpRight size={18} strokeWidth={2.5} />
+                </span>
+              </a>
 
-            <span className="hero__float-pill hero__float-pill--dark">
-              {profile.role}
-            </span>
-            <span className="hero__float-pill hero__float-pill--amber">
-              {profile.heroStackPill}
-            </span>
+              <span className="hero__float-pill hero__float-pill--dark">
+                {profile.role}
+              </span>
+              <span className="hero__float-pill hero__float-pill--amber">
+                {profile.heroStackPill}
+              </span>
+            </div>
           </div>
         </div>
       </Container>

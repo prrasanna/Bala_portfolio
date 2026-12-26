@@ -146,49 +146,72 @@
   margin-top: var(--space-2);
 }
 
-/* Right visual composition matching reference blob + pills + circular sticker */
+/* Right visual composition: exact pop-out portrait matching reference */
 .hero__visual {
   position: relative;
+  width: 100%;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  min-height: 360px;
+  padding-top: 64px;
+}
+
+.hero__stage {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 1;
+}
+
+.hero__glow {
+  position: absolute;
+  inset: -42px 26px 26px -34px;
+  border-radius: 50%;
+  background-color: #f4e6c1;
+  opacity: 0.45;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .hero__blob {
-  position: relative;
-  width: min(100%, 400px);
-  aspect-ratio: 1 / 0.94;
-  border-radius: 56% 44% 52% 48% / 58% 42% 58% 42%;
-  background-color: var(--color-amber-500);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: hidden;
-  padding-top: var(--space-4);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  background-color: #f5b942;
+  box-shadow: 0 0 36px 8px rgba(244, 230, 193, 0.5);
+  pointer-events: none;
 }
 
-.hero__blob-ring {
+/* Unclipped at top so head breaks above the circle; curved at bottom to match circle arc */
+.hero__portrait-popout {
   position: absolute;
-  inset: -14px;
-  border-radius: 58% 42% 54% 46% / 56% 44% 56% 44%;
-  border: 1.5px solid rgba(30, 36, 32, 0.14);
+  top: -19%;
+  bottom: 0;
+  left: -4%;
+  right: -4%;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 0 0 999px 999px;
   pointer-events: none;
 }
 
 .hero__portrait {
-  position: relative;
-  z-index: 1;
-  width: 86%;
-  height: auto;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+  width: auto;
+  max-width: none;
   object-fit: contain;
-  margin-bottom: -6px;
+  object-position: center bottom;
+  pointer-events: none;
 }
 
-/* Floating tags visible in reference */
+/* Floating tags positioned exactly like reference */
 .hero__float-pill {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -201,16 +224,17 @@
 }
 
 .hero__float-pill--dark {
-  left: -4px;
-  bottom: 24px;
+  left: -12%;
+  bottom: 13%;
   background-color: var(--color-forest-800);
   color: var(--color-white);
+  border: 2px solid var(--color-white);
 }
 
 .hero__float-pill--amber {
-  right: 0;
-  bottom: 84px;
-  background-color: var(--color-amber-500);
+  right: -10%;
+  bottom: 27%;
+  background-color: #f5b942;
   color: var(--color-ink-on-amber);
   border: 2px solid var(--color-white);
 }
@@ -218,8 +242,8 @@
 /* Rotating dark-green circular HIRE ME sticker */
 .hero__badge-sticker {
   position: absolute;
-  top: 26%;
-  right: -6px;
+  top: 7%;
+  right: -4%;
   z-index: 4;
   display: inline-flex;
   align-items: center;
@@ -247,7 +271,7 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-amber-500);
+  background-color: #f5b942;
   color: var(--color-ink-on-amber);
 }
 
@@ -281,19 +305,11 @@
 
   .hero__visual {
     margin-top: var(--space-4);
-    min-height: 300px;
+    padding-top: 56px;
   }
 
-  .hero__badge-sticker {
-    right: 6%;
-  }
-
-  .hero__float-pill--dark {
-    left: 4%;
-  }
-
-  .hero__float-pill--amber {
-    right: 4%;
+  .hero__stage {
+    width: min(82%, 360px);
   }
 }
 
@@ -308,20 +324,46 @@
 }
 
 @media (max-width: 480px) {
+  .hero__visual {
+    padding-top: 46px;
+  }
+
+  .hero__stage {
+    width: min(84%, 280px);
+  }
+
+  .hero__glow {
+    inset: -26px 14px 16px -22px;
+  }
+
+  .hero__blob {
+    box-shadow: 0 0 24px 6px rgba(244, 230, 193, 0.5);
+  }
+
   .hero__badge-sticker {
-    width: 78px;
-    height: 78px;
-    top: 14%;
-    right: 0;
+    width: 72px;
+    height: 72px;
+    top: 4%;
+    right: -6%;
   }
 
   .hero__badge-center {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
   }
 
   .hero__float-pill {
-    font-size: 0.7rem;
-    padding: 7px 14px;
+    font-size: 0.68rem;
+    padding: 6px 12px;
+  }
+
+  .hero__float-pill--dark {
+    left: -8%;
+    bottom: 11%;
+  }
+
+  .hero__float-pill--amber {
+    right: -8%;
+    bottom: 26%;
   }
 }
