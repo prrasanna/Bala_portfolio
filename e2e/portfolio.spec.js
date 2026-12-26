@@ -238,3 +238,77 @@ test('interactive FAQ, Contact form validation/submit, and reduced motion checks
 
   await ctx.close();
 });
+
+test('sticky navbar stays pinned and scroll spy highlights each active section', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+
+  const header = page.locator('header.site-header');
+  const nav = page.getByRole('navigation', { name: /primary navigation/i });
+
+  const checks = [
+    { id: 'hero', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'faq', label: 'FAQ' },
+  ];
+
+  for (const item of checks) {
+    await page.evaluate((sectionId) => {
+      if (sectionId === 'hero') {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        const el = document.getElementById(sectionId);
+        const top = el.getBoundingClientRect().top + window.scrollY - 120;
+        window.scrollTo({ top, behavior: 'instant' });
+      }
+    }, item.id);
+    await page.waitForTimeout(250);
+
+    // Sticky navbar must stay pinned at top of viewport
+    const box = await header.boundingBox();
+    expect(box.y, `Header should stay sticky at ${item.id}`).toBeCloseTo(0, 0);
+
+    // Exactly one nav link should be active, matching the current section
+    const activeLinks = nav.locator('a[aria-current="location"]');
+    await expect(activeLinks).toHaveCount(1);
+    await expect(activeLinks).toHaveText(item.label);
+
+    if (item.id === 'projects') {
+      await page.screenshot({
+        path: path.join(OUT_DIR, 'sticky-nav-over-projects.png'),
+        fullPage: false,
+      });
+    }
+  }
+
+  // Test intermediate section (Achievements) keeps Projects active
+  await page.evaluate(() => {
+    const el = document.getElementById('achievements');
+    const top = el.getBoundingClientRect().top + window.scrollY - 120;
+    window.scrollTo({ top, behavior: 'instant' });
+  });
+  await page.waitForTimeout(250);
+  await expect(nav.locator('a[aria-current="location"]')).toHaveText('Projects');
+
+  // Test Contact clears primary nav active links
+  await page.evaluate(() => {
+    const el = document.getElementById('contact');
+    const top = el.getBoundingClientRect().top + window.scrollY - 120;
+    window.scrollTo({ top, behavior: 'instant' });
+  });
+  await page.waitForTimeout(250);
+  await expect(nav.locator('a[aria-current="location"]')).toHaveCount(0);
+
+  // Test clicking every nav link updates active state immediately
+  for (const item of checks) {
+    await nav.getByRole('link', { name: item.label, exact: true }).click();
+    await page.waitForTimeout(150);
+    await expect(nav.locator('a[aria-current="location"]')).toHaveText(item.label);
+  }
+});

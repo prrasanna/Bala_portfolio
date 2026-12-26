@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Container } from '../../components/ui/Container/Container';
 import { Button } from '../../components/ui/Button/Button';
 import { MarqueeRibbon } from '../../components/ui/MarqueeRibbon/MarqueeRibbon';
+import { useTypingRole } from '../../hooks/useTypingRole';
 import portraitIllustration from '../../assets/images/portrait-illustration.svg';
 import { profile } from '../../data/profile';
 import './Hero.css';
@@ -13,6 +14,7 @@ gsap.registerPlugin(useGSAP);
 
 export function Hero() {
   const heroRef = useRef(null);
+  const { text: typedRole, isReduced } = useTypingRole(profile.heroRoles);
 
   useGSAP(
     () => {
@@ -53,9 +55,19 @@ export function Hero() {
 
             <h1 id="hero-heading" className="heading-display hero__title" data-hero-item>
               I&apos;m{' '}
-              <span className="hero__title-accent">{profile.firstName},</span>
+              <span className="hero__title-name">
+                {profile.heroDisplayName.replace(/ (\S+)$/, '\u00A0$1')},
+              </span>
               <br />
-              {profile.role}
+              <span className="hero__role-line">
+                <span className="sr-only">Frontend Developer and Full Stack Developer</span>
+                <span className="hero__role-text" aria-hidden="true">
+                  {typedRole}
+                </span>
+                {!isReduced && (
+                  <span className="hero__cursor" aria-hidden="true" />
+                )}
+              </span>
               <br />
               Based in {profile.location}.
             </h1>

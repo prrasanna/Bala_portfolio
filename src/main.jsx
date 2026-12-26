@@ -8,6 +8,7 @@ import '@fontsource/plus-jakarta-sans/latin-600-italic.css';
 import '@fontsource/plus-jakarta-sans/latin-700.css';
 import '@fontsource/plus-jakarta-sans/latin-800.css';
 import '@fontsource/caveat/latin-600.css';
+import './styles/fonts.css';
 import './styles/global.css';
 import { App } from './app/App';
 

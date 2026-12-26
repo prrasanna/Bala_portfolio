@@ -2,18 +2,20 @@ export const profile = {
   brandName: 'Bala.',
   monogram: 'BP',
   fullName: 'Bala Prasanna Mohan',
+  heroDisplayName: 'Bala Prasanna M',
   firstName: 'Bala Prasanna',
   signature: 'Bala Prasanna',
-  role: 'Full Stack Developer',
+  role: 'Full Stack Web Developer',
+  heroRoles: ['Frontend Developer', 'Full Stack Developer'],
   heroStackPill: 'React & Node.js',
   location: 'India',
-  greeting: 'Hello There!',
+  greeting: 'Hello, There!',
   heroSummary:
-    'A Full Stack Web Developer crafting fast, accessible web applications, resilient APIs, and clean user interfaces from database schema to browser pixel.',
+    'A Full Stack Web Developer passionate about building responsive web applications and intuitive user interfaces using modern web technologies.',
   aboutSummary:
-    'I build end-to-end web products with React, Node.js, and modern relational databases. I care deeply about semantic markup, maintainable architecture, predictable API contracts, and interfaces that stay responsive across every device.',
+    'I build responsive web applications using React, JavaScript, Node.js, and MongoDB. I focus on clean code, maintainable architecture, intuitive user interfaces, and reliable backend functionality to create seamless digital experiences across devices.',
   footerBio:
-    'Full Stack Web Developer focused on clean frontend systems, dependable backend APIs, and accessible product experiences.',
+    'Full Stack Web Developer passionate about building clean, responsive user interfaces, reliable backend APIs, and accessible web experiences.',
   aboutStats: [
     { id: 'stat-builds', value: '15+', label: 'Full Stack Builds' },
     { id: 'stat-tech', value: '20+', label: 'Technologies Used' },

@@ -1,7 +1,9 @@
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: var(--z-header);
   padding-top: var(--space-5);
+  pointer-events: none;
 }
 
 .site-header__bar {
@@ -15,6 +17,7 @@
   background-color: var(--color-forest-800);
   color: var(--color-ink-on-dark);
   box-shadow: var(--shadow-header);
+  pointer-events: auto;
 }
 
 .site-header__brand {
@@ -66,7 +69,7 @@
   color: var(--color-amber-500);
 }
 
-.site-header__link--active::after {
+.site-header__link::after {
   content: '';
   position: absolute;
   left: 0;
@@ -75,6 +78,23 @@
   height: 2px;
   border-radius: var(--radius-pill);
   background-color: var(--color-amber-500);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--duration-base) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.site-header__link--active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__link,
+  .site-header__link::after {
+    transition: none;
+  }
 }
 
 .site-header__actions {
@@ -103,6 +123,7 @@
   background-color: var(--color-forest-800);
   color: var(--color-white);
   box-shadow: var(--shadow-md);
+  pointer-events: auto;
 }
 
 .site-header__drawer--open {
