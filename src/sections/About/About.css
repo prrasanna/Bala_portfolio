@@ -54,13 +54,27 @@
   gap: var(--space-5);
 }
 
+.about__heading {
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  font-style: normal;
+  letter-spacing: -0.015em;
+}
+
+.about__heading-accent {
+  color: var(--color-amber-500);
+  font-weight: var(--weight-semibold);
+  font-style: normal;
+}
+
 .about__text {
   max-width: 54ch;
 }
 
 .about__stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
   gap: var(--space-6);
   width: 100%;
   max-width: 520px;
@@ -73,6 +87,7 @@
   font-weight: var(--weight-bold);
   color: var(--color-amber-500);
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .about__stat-label {

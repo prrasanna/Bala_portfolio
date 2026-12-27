@@ -50,10 +50,10 @@ export function About() {
             </span>
             <h2
               id="about-heading"
-              className="heading-section heading-section--light"
+              className="heading-section heading-section--light about__heading"
               data-reveal
             >
-              Who is <span className="accent-italic">{profile.firstName}?</span>
+              A Little <span className="about__heading-accent">About Me</span>
             </h2>
             <p className="body-copy body-copy--light about__text" data-reveal>
               {profile.aboutSummary}

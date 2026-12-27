@@ -13,13 +13,13 @@ export const profile = {
   heroSummary:
     'A Full Stack Web Developer passionate about building responsive web applications and intuitive user interfaces using modern web technologies.',
   aboutSummary:
-    'I build responsive web applications using React, JavaScript, Node.js, and MongoDB. I focus on clean code, maintainable architecture, intuitive user interfaces, and reliable backend functionality to create seamless digital experiences across devices.',
+    "I'm Bala Prasanna Mohan, an Information Technology student passionate about frontend and full stack web development. I enjoy building responsive, user-friendly web applications using React, JavaScript, Node.js, and MongoDB. I continuously improve my technical skills through hands-on projects, internships, and collaborative development while exploring new technologies and building practical solutions.",
   footerBio:
     'Full Stack Web Developer passionate about building clean, responsive user interfaces, reliable backend APIs, and accessible web experiences.',
   aboutStats: [
-    { id: 'stat-builds', value: '15+', label: 'Full Stack Builds' },
-    { id: 'stat-tech', value: '20+', label: 'Technologies Used' },
-    { id: 'stat-responsive', value: '100%', label: 'Responsive Focus' },
+    { id: 'stat-cgpa', value: '8.1/10', label: 'CGPA' },
+    { id: 'stat-graduation', value: '2027', label: 'Graduation' },
+    { id: 'stat-focus', value: 'Full Stack', label: 'Development Focus' },
   ],
   aboutTags: [
     { id: 'tag-react', label: 'React & Vite', tone: 'amber' },
