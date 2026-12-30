@@ -71,7 +71,9 @@ export function Skills({ items = defaultSkills }) {
           align="center"
           title={
             <>
-              <span className="accent-italic">Exploring the Stack</span>
+              <span className="accent-italic skills__accent-display">
+                Exploring the Stack
+              </span>
               <br />
               Behind My Builds
             </>
